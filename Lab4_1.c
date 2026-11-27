@@ -1,13 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// Прототипи функцій заповнення та виведення масивів
+// РџСЂРѕС‚РѕС‚РёРїРё С„СѓРЅРєС†С–Р№ Р·Р°РїРѕРІРЅРµРЅРЅСЏ С‚Р° РІРёРІРµРґРµРЅРЅСЏ РјР°СЃРёРІС–РІ
 void fill_int_array(unsigned int *A, unsigned int Size);
 void fill_float_array(float *B, unsigned int Size);
 void print_int_array(const unsigned int *A, unsigned int Size);
 void print_float_array(const float *B, unsigned int Size);
 
-// Прототипи функцій для обчислень (пункти 2, 3, 4)
+// РџСЂРѕС‚РѕС‚РёРїРё С„СѓРЅРєС†С–Р№ РґР»СЏ РѕР±С‡РёСЃР»РµРЅСЊ (2, 3, 4)
 double mean_value(const unsigned int *A, unsigned int Size);
 unsigned int find_min(const unsigned int *A, unsigned int Size);
 float find_max(const float *B, unsigned int Size);
@@ -21,11 +21,11 @@ int main() {
         return 1;
     }
 
-    // Виділення динамічної пам'яті для масивів A та B
+    // Р’РёРґС–Р»РµРЅРЅСЏ РґРёРЅР°РјС–С‡РЅРѕС— РїР°Рј'СЏС‚С– РґР»СЏ РјР°СЃРёРІС–РІ A С‚Р° B
     unsigned int *A = (unsigned int *)malloc(Size * sizeof(unsigned int));
     float *B = (float *)malloc(Size * sizeof(float));
 
-    // Перевірка успішності виділення пам'яті
+    // РџРµСЂРµРІС–СЂРєР° СѓСЃРїС–С€РЅРѕСЃС‚С– РІРёРґС–Р»РµРЅРЅСЏ РїР°Рј'СЏС‚С–
     if (A == NULL || B == NULL) {
         printf("Pomylka vydilennya dynamichnoyi pamyati!\n");
         free(A);
@@ -33,54 +33,54 @@ int main() {
         return 1;
     }
 
-    // Заповнення масивів за формулами (пункти 5 та 6)
+    // Р—Р°РїРѕРІРЅРµРЅРЅСЏ РјР°СЃРёРІС–РІ Р·Р° С„РѕСЂРјСѓР»Р°РјРё (5 С‚Р° 6)
     fill_int_array(A, Size);
     fill_float_array(B, Size);
 
-    // Виведення згенерованих масивів для перевірки
+    // Р’РёРІРµРґРµРЅРЅСЏ Р·РіРµРЅРµСЂРѕРІР°РЅРёС… РјР°СЃРёРІС–РІ РґР»СЏ РїРµСЂРµРІС–СЂРєРё
     printf("\nMasyv A: ");
     print_int_array(A, Size);
 
     printf("Masyv B: ");
     print_float_array(B, Size);
 
-    // 2: Розрахунок середнього значення масиву A
+    // 2: Р РѕР·СЂР°С…СѓРЅРѕРє СЃРµСЂРµРґРЅСЊРѕРіРѕ Р·РЅР°С‡РµРЅРЅСЏ РјР°СЃРёРІСѓ A
     double average_value;
     average_value = mean_value(A, Size);
     printf("\nSerednye znachennya elementiv masyvu A (average_value): %.2lf\n", average_value);
 
-    // 3: Пошук мінімального значення в масиві A
+    // 3: РџРѕС€СѓРє РјС–РЅС–РјР°Р»СЊРЅРѕРіРѕ Р·РЅР°С‡РµРЅРЅСЏ РІ РјР°СЃРёРІС– A
     unsigned int min_value;
     min_value = find_min(A, Size);
     printf("Minimalne znachennya v masyvi A (min_value): %u\n", min_value);
 
-    // 4: Пошук максимального значення в масиві B
+    // 4: РџРѕС€СѓРє РјР°РєСЃРёРјР°Р»СЊРЅРѕРіРѕ Р·РЅР°С‡РµРЅРЅСЏ РІ РјР°СЃРёРІС– B
     float max_value;
     max_value = find_max(B, Size);
     printf("Maksymalne znachennya v masyvi B (max_value): %.2f\n", max_value);
 
-    // Звільнення динамічної пам'яті
+    // Р—РІС–Р»СЊРЅРµРЅРЅСЏ РґРёРЅР°РјС–С‡РЅРѕС— РїР°Рј'СЏС‚С–
     free(A);
     free(B);
 
     return 0;
 }
 
-//  6: Заповнення цілочисельного масиву за формулою
+//  6: Р—Р°РїРѕРІРЅРµРЅРЅСЏ С†С–Р»РѕС‡РёСЃРµР»СЊРЅРѕРіРѕ РјР°СЃРёРІСѓ Р·Р° С„РѕСЂРјСѓР»РѕСЋ
 void fill_int_array(unsigned int *A, unsigned int Size) {
     for (unsigned int j = 0; j < Size; j++) {
         A[j] = Size - (j + 1);
     }
 }
 
-// 5: Заповнення дробового масиву за формулою
+// 5: Р—Р°РїРѕРІРЅРµРЅРЅСЏ РґСЂРѕР±РѕРІРѕРіРѕ РјР°СЃРёРІСѓ Р·Р° С„РѕСЂРјСѓР»РѕСЋ
 void fill_float_array(float *B, unsigned int Size) {
     for (unsigned int j = 0; j < Size; j++) {
         B[j] = 5.0f * j + 5.0f;
     }
 }
 
-// Допоміжна функція для виведення масиву A
+// Р”РѕРїРѕРјС–Р¶РЅР° С„СѓРЅРєС†С–СЏ РґР»СЏ РІРёРІРµРґРµРЅРЅСЏ РјР°СЃРёРІСѓ A
 void print_int_array(const unsigned int *A, unsigned int Size) {
     for (unsigned int j = 0; j < Size; j++) {
         printf("%u ", A[j]);
@@ -88,7 +88,7 @@ void print_int_array(const unsigned int *A, unsigned int Size) {
     printf("\n");
 }
 
-// Допоміжна функція для виведення масиву B
+// Р”РѕРїРѕРјС–Р¶РЅР° С„СѓРЅРєС†С–СЏ РґР»СЏ РІРёРІРµРґРµРЅРЅСЏ РјР°СЃРёРІСѓ B
 void print_float_array(const float *B, unsigned int Size) {
     for (unsigned int j = 0; j < Size; j++) {
         printf("%.1f ", B[j]);
@@ -96,16 +96,16 @@ void print_float_array(const float *B, unsigned int Size) {
     printf("\n");
 }
 
-// 2: Функція пошуку середнього значення
+// 2: Р¤СѓРЅРєС†С–СЏ РїРѕС€СѓРєСѓ СЃРµСЂРµРґРЅСЊРѕРіРѕ Р·РЅР°С‡РµРЅРЅСЏ
 double mean_value(const unsigned int *A, unsigned int Size) {
-    unsigned long long sum = 0; // Використовуємо більший тип, щоб уникнути переповнення
+    unsigned long long sum = 0; // Р’РёРєРѕСЂРёСЃС‚РѕРІСѓС”РјРѕ Р±С–Р»СЊС€РёР№ С‚РёРї, С‰РѕР± СѓРЅРёРєРЅСѓС‚Рё РїРµСЂРµРїРѕРІРЅРµРЅРЅСЏ
     for (unsigned int j = 0; j < Size; j++) {
         sum += A[j];
     }
-    return (double)sum / Size; // Явне приведення типу для точного ділення
+    return (double)sum / Size; // РЇРІРЅРµ РїСЂРёРІРµРґРµРЅРЅСЏ С‚РёРїСѓ РґР»СЏ С‚РѕС‡РЅРѕРіРѕ РґС–Р»РµРЅРЅСЏ
 }
 
-// 3: Функція пошуку мінімального елемента
+// 3: Р¤СѓРЅРєС†С–СЏ РїРѕС€СѓРєСѓ РјС–РЅС–РјР°Р»СЊРЅРѕРіРѕ РµР»РµРјРµРЅС‚Р°
 unsigned int find_min(const unsigned int *A, unsigned int Size) {
     unsigned int min = A[0];
     for (unsigned int j = 1; j < Size; j++) {
@@ -116,7 +116,7 @@ unsigned int find_min(const unsigned int *A, unsigned int Size) {
     return min;
 }
 
-// 4: Функція пошуку максимального елемента
+// 4: Р¤СѓРЅРєС†С–СЏ РїРѕС€СѓРєСѓ РјР°РєСЃРёРјР°Р»СЊРЅРѕРіРѕ РµР»РµРјРµРЅС‚Р°
 float find_max(const float *B, unsigned int Size) {
     float max = B[0];
     for (unsigned int j = 1; j < Size; j++) {
